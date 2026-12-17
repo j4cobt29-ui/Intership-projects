@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <h1 class="text-center mb-4">Contact Us</h1>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <h3>Send us a Message</h3>
+
+      @if (submitted) {
+        <div class="alert alert-success" role="alert">
+          Thank you for contacting us!
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="name"
+            [(ngModel)]="name"
+            placeholder="Enter your name"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Select Service</label>
+          <select class="form-select" name="service" [(ngModel)]="service" required>
+            <option value="">Choose Service</option>
+            <option>Digital Solutions</option>
+            <option>Business Consulting</option>
+            <option>Creative Design</option>
+            <option>Digital Marketing</option>
+            <option>Technical Support</option>
+            <option>Training</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+
+    <div class="col-md-7">
+      <h3>Our Location</h3>
+      <iframe
+        src="https://www.google.com/maps?q=Kochi,Kerala,India&output=embed"
+        width="100%"
+        height="400"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+      >
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer text-center">
+  <h5>NovaTech Solutions</h5>
+  <p class="mb-0">&copy; 2026 All Rights Reserved.</p>
+</footer>

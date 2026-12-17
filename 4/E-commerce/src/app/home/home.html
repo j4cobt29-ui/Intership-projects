@@ -1,0 +1,40 @@
+<app-carousel></app-carousel>
+
+<div class="container my-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-md-6">
+      <h2>Welcome to Our E-Commerce Store</h2>
+      <p>
+        Discover a wide range of fashion, electronics, and jewelry at great prices. Browse our latest collection, filter by category, and add items directly to your shopping cart.
+      </p>
+    </div>
+    <div class="col-md-6">
+      <app-accordion></app-accordion>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <h3 class="mb-4 text-center">Featured Products</h3>
+  <div class="row g-4">
+    @for (item of cards; track item.id) {
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img
+            src="{{ item.image }}"
+            class="card-img-top p-3"
+            alt="{{ item.title }}"
+            style="height: 200px; object-fit: contain;"
+          />
+        </div>
+      </div>
+    } @empty {
+      <p class="text-center">Loading featured products...</p>
+    }
+  </div>
+</div>
+
+<footer class="site-footer text-center">
+  <h5>E-Commerce</h5>
+  <p class="mb-0">&copy; 2026 All Rights Reserved.</p>
+</footer>
